@@ -3,4 +3,4 @@
 httpx2
 pytest>=8.3,<9
 pip-audit>=2.7,<3
-bandit>=1.7,<2
+bandit>=1.9.4,<2
