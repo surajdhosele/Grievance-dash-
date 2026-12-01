@@ -4,7 +4,7 @@ A hackathon MVP for exploring synthetic Madhya Pradesh grievance records, spotti
 
 ## Run locally
 
-The dashboard is served by FastAPI and reads/writes the database through same-origin API calls. It opens directly to the overview; a demo session is initialized automatically in the background. Complaint filters, overview metrics, patterns, action tracking, officer decisions, CSV/Excel import, and CSV/PDF-print reports use SQLite. PostgreSQL is supported by setting `DATABASE_URL` and installing the listed driver.
+The dashboard is served by FastAPI and reads/writes the database through same-origin API calls. It opens directly to the overview; a short-lived demo session is initialized automatically for loopback requests in development. Complaint filters, overview metrics, patterns, action tracking, officer decisions, CSV/Excel import, and CSV/PDF-print reports use SQLite. PostgreSQL is supported by setting `DATABASE_URL` and installing the listed driver.
 
 ## GitHub Pages deployment
 
@@ -26,7 +26,13 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-API docs: `http://127.0.0.1:8000/docs`. The MVP API uses SQLite by default for zero-setup demonstration. Set `DATABASE_URL` to a PostgreSQL SQLAlchemy URL for a deployment environment. The dashboard uses the local demo account by default (`admin@janseva.demo` / `JansevaDemo!181`) to initialize its API session without showing a login form.
+API docs: `http://127.0.0.1:8000/docs`. The MVP API uses SQLite by default for zero-setup demonstration. Production mode requires an explicit non-SQLite `DATABASE_URL`; automatic demo sessions and the development login endpoint are disabled there until a managed identity provider is integrated. For local manual API login, set `JANSEVA_DEMO_EMAIL` and `JANSEVA_DEMO_PASSWORD`; no credentials are embedded in frontend files. See `backend/.env.example` for configuration names. Configure exact trusted origins with `JANSEVA_CORS_ORIGINS` only if the frontend and API are on separate origins.
+
+## Security and test checks
+
+The API uses short-lived bearer sessions, denies wildcard CORS, sets browser security headers, validates action and decision fields, and limits dataset uploads to 5 MB and 5,000 records. CSV imports redact email/phone patterns before storage. Downloaded CSV cells that could be interpreted as spreadsheet formulas are escaped. These controls make the hackathon demo safer to review; they are not a production identity, audit, or citizen-data security program. Do not deploy real grievance data without managed identity, rate limiting at the edge, database access controls, retention policies, and an operational security review.
+
+Install `backend/requirements-dev.txt` and run `python -m pytest -q` from the repository root. Run frontend security tests with `node --test tests/frontend-security.test.cjs`. GitHub Actions runs the API/accessibility tests, JavaScript tests, dependency audit, and Bandit scan on pushes and pull requests.
 
 ## Architecture
 
@@ -50,6 +56,8 @@ Pattern outputs group records by district, department, and category with keyword
 frontend/index.html       Browser MVP
 frontend/config.js        Local API / static demo mode switch
 frontend/styles.css       Responsive dashboard styles
+frontend/accessibility.css Keyboard focus, contrast and reduced motion support
+frontend/security.js      Escaping, CSV validation, PII redaction and safe export helpers
 frontend/print.css        Print-to-PDF styles
 frontend/app.js           API-backed dashboard, filters, actions, imports and exports
 backend/app/main.py       FastAPI routes and demo auth

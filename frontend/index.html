@@ -3,37 +3,39 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f4f6fa"><title>JANSEVA AI | Grievance Prevention</title>
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="print.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="accessibility.css"><link rel="stylesheet" href="print.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#overview"><span class="brand-mark">J<span>+</span></span><span><b>JANSEVA<span class="brand-ai"> AI</span></b><small>GRIEVANCE PREVENTION</small></span></a>
       <div class="workspace-label">WORKSPACE <span>DEMO</span></div>
-      <nav id="nav">
-        <button class="nav-item active" data-page="overview"><i>▦</i>Overview</button>
-        <button class="nav-item" data-page="complaints"><i>☷</i>Complaint analytics</button>
-        <button class="nav-item" data-page="insights"><i>✳</i>AI insights <em id="insightNavCount">0</em></button>
-        <button class="nav-item" data-page="causes"><i>⌁</i>Root cause analysis</button>
-        <button class="nav-item" data-page="geography"><i>⌖</i>Geographic analytics</button>
-        <button class="nav-item" data-page="actions"><i>✓</i>Preventive actions</button>
-        <button class="nav-item" data-page="reports"><i>▤</i>Department reports</button>
-        <button class="nav-item" data-page="data"><i>⇧</i>Data management</button>
+      <nav id="nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-page="overview" aria-current="page"><i aria-hidden="true">▦</i>Overview</button>
+        <button class="nav-item" data-page="complaints"><i aria-hidden="true">☷</i>Complaint analytics</button>
+        <button class="nav-item" data-page="insights"><i aria-hidden="true">✳</i>AI insights <em id="insightNavCount">0</em></button>
+        <button class="nav-item" data-page="causes"><i aria-hidden="true">⌁</i>Root cause analysis</button>
+        <button class="nav-item" data-page="geography"><i aria-hidden="true">⌖</i>Geographic analytics</button>
+        <button class="nav-item" data-page="actions"><i aria-hidden="true">✓</i>Preventive actions</button>
+        <button class="nav-item" data-page="reports"><i aria-hidden="true">▤</i>Department reports</button>
+        <button class="nav-item" data-page="data"><i aria-hidden="true">⇧</i>Data management</button>
       </nav>
       <div class="sidebar-bottom"><div class="privacy-card"><span class="privacy-icon">◈</span><div><b>Privacy protected</b><small>Personal details are masked</small></div><span class="online-dot"></span></div><button class="nav-item" data-page="settings"><i>⚙</i>Settings</button>
         <div class="profile"><div class="avatar">AD</div><span><b>Admin Officer</b><small>State Monitoring Team</small></span><button id="profileMenu" aria-label="Profile menu">•••</button></div>
       </div>
     </aside>
-    <main class="main-area">
-      <header class="topbar"><button id="menuToggle" class="mobile-menu" aria-label="Open navigation">☰</button><div class="breadcrumb"><span>JANSEVA AI</span><b>/</b><strong id="pageCrumb">Overview</strong></div><div class="top-actions"><span class="period-label">Reporting period</span><select id="periodFilter" class="period-select"><option value="all">All demo data</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select><button class="icon-button" id="notifications" title="Notifications">♧<i></i></button><div class="top-avatar">AD</div></div></header>
-      <div class="content" id="content"></div>
+    <div class="main-area">
+      <header class="topbar"><button id="menuToggle" class="mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button><div class="breadcrumb"><span>JANSEVA AI</span><b aria-hidden="true">/</b><strong id="pageCrumb" aria-live="polite">Overview</strong></div><div class="top-actions"><label class="period-label" for="periodFilter">Reporting period</label><select id="periodFilter" class="period-select" aria-label="Reporting period"><option value="all">All demo data</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select><button class="icon-button" id="notifications" aria-label="Notifications" title="Notifications">♧<i aria-hidden="true"></i></button><div class="top-avatar" aria-hidden="true">AD</div></div></header>
+      <main class="content" id="main-content" tabindex="-1" aria-labelledby="mainHeading"></main>
       <footer>JANSEVA AI <span>•</span> Synthetic demonstration data only <span class="footer-right">Madhya Pradesh · CM Helpline 181 concept MVP</span></footer>
-    </main>
+    </div>
   </div>
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <div class="modal-backdrop" id="modal"></div>
-  <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+  <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" aria-label="Import grievance dataset as CSV or Excel" hidden>
   <script src="config.js"></script>
+  <script src="security.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
