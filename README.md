@@ -6,6 +6,12 @@ A hackathon MVP for exploring synthetic Madhya Pradesh grievance records, spotti
 
 The dashboard is served by FastAPI and reads/writes the database through same-origin API calls. It opens directly to the overview; a demo session is initialized automatically in the background. Complaint filters, overview metrics, patterns, action tracking, officer decisions, CSV/Excel import, and CSV/PDF-print reports use SQLite. PostgreSQL is supported by setting `DATABASE_URL` and installing the listed driver.
 
+## GitHub Pages deployment
+
+The repository includes `.github/workflows/pages.yml`. On Pages, the static frontend runs in demo mode: the synthetic records and interactive features work in the browser, while imported CSV data, action changes, and officer decisions persist in that browser's `localStorage`. CSV import and CSV/PDF-print exports are supported. GitHub Pages does not run the FastAPI API or PostgreSQL, so Excel upload and shared server persistence remain available only when using the backend.
+
+To publish, open the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source, and save. Then push to `main` (or run **Deploy JANSEVA AI to GitHub Pages** from the Actions tab). The workflow deploys the static `frontend` directory automatically. The repository site URL is `https://surajdhosele.github.io/Grievance-dash-/`.
+
 ### Windows quick start
 
 Install Python 3.10+ (enable **Add Python to PATH**), then double-click `Start JANSEVA AI.bat`. The launcher creates a virtual environment, installs dependencies, opens the app, and starts the server. Keep its terminal window open while presenting. Open `http://127.0.0.1:8000` if the browser does not open automatically.
@@ -27,8 +33,8 @@ API docs: `http://127.0.0.1:8000/docs`. The MVP API uses SQLite by default for z
 ```text
   Browser UI (vanilla JavaScript, responsive)
   ├─ Overview, complaint explorer, pattern insights, action tracker, data import, reports
-  ├─ Synthetic demo records loaded from the database
-  └─ FastAPI REST API (same-origin, bearer-authenticated)
+  ├─ GitHub Pages: synthetic demo records, browser storage, static CSV import
+  └─ Local FastAPI REST API (same-origin, bearer-authenticated)
        ├─ Demo API authentication (dashboard session initialized automatically)
        ├─ Complaint, insight, action and report endpoints
        ├─ Pandas ingest/validation + PII redaction
@@ -42,6 +48,7 @@ Pattern outputs group records by district, department, and category with keyword
 
 ```text
 frontend/index.html       Browser MVP
+frontend/config.js        Local API / static demo mode switch
 frontend/styles.css       Responsive dashboard styles
 frontend/print.css        Print-to-PDF styles
 frontend/app.js           API-backed dashboard, filters, actions, imports and exports
@@ -52,6 +59,7 @@ backend/app/seed.py       Synthetic sample data
 backend/requirements.txt  Backend dependencies
 backend/.env.example      Configuration template
 data/sample_grievances.csv Synthetic bilingual example records
+.github/workflows/pages.yml GitHub Pages deployment workflow
 ```
 
 ## API overview
